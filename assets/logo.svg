@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="awt-bg" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1b3e"/>
+      <stop offset="52%" stop-color="#152b63"/>
+      <stop offset="100%" stop-color="#09112b"/>
+    </linearGradient>
+    <linearGradient id="awt-rim" x1="14" y1="14" x2="114" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9ad8ff" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#f3d89c" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#699eff" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="awt-facet-l" x1="30" y1="18" x2="64" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c9ecff" stop-opacity="0.92"/>
+      <stop offset="48%" stop-color="#4e8bf5" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#1b3578" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="awt-facet-r" x1="64" y1="18" x2="100" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#86c5ff" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#2c56b8" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#102254" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="awt-tail" x1="40" y1="54" x2="88" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e8f6ff"/>
+      <stop offset="42%" stop-color="#76baff"/>
+      <stop offset="100%" stop-color="#2e59b5"/>
+    </linearGradient>
+    <linearGradient id="awt-gold" x1="64" y1="24" x2="64" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff4d6"/>
+      <stop offset="100%" stop-color="#e7be6a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer rounded sapphire tile with subtle rim -->
+  <rect x="10" y="10" width="108" height="108" rx="28" fill="url(#awt-bg)" stroke="url(#awt-rim)" stroke-width="2.5"/>
+
+  <!-- Subtle diagonal orbit ring -->
+  <ellipse cx="64" cy="66" rx="44" ry="15" transform="rotate(-22 64 66)" stroke="#92d4ff" stroke-opacity="0.42" stroke-width="1.6" stroke-dasharray="6 5"/>
+
+  <!-- Faceted crystal monolith behind whale fluke -->
+  <polygon points="64,18 96,48 82,102 64,110 46,102 32,48" fill="#102454" fill-opacity="0.6" stroke="#b9e2ff" stroke-opacity="0.45" stroke-width="1.4"/>
+  <polygon points="64,18 32,48 64,62" fill="url(#awt-facet-l)" opacity="0.6"/>
+  <polygon points="64,18 96,48 64,62" fill="url(#awt-facet-r)" opacity="0.62"/>
+  <polygon points="32,48 46,102 64,62" fill="#2b55b3" fill-opacity="0.45"/>
+  <polygon points="96,48 82,102 64,62" fill="#14295e" fill-opacity="0.58"/>
+  <line x1="64" y1="18" x2="64" y2="110" stroke="#e4f4ff" stroke-opacity="0.45" stroke-width="1.1"/>
+
+  <!-- Stylized whale tail fluke silhouette -->
+  <path d="M64 100 C61 88, 60 76, 61 68 C54 63, 41 62, 33 68 C31 70, 29 68, 31 64 C37 52, 52 50, 62 59 C63 59.8, 65 59.8, 66 59 C76 50, 91 52, 97 64 C99 68, 97 70, 95 68 C87 62, 74 63, 67 68 C68 76, 67 88, 64 100 Z"
+        fill="url(#awt-tail)" stroke="#f0f8ff" stroke-opacity="0.88" stroke-width="1.4" stroke-linejoin="round"/>
+
+  <!-- Top sapphire gem star brooch -->
+  <path d="M64 25 L68 35 L78 39 L68 43 L64 53 L60 43 L50 39 L60 35 Z" fill="url(#awt-gold)" stroke="#ffffff" stroke-opacity="0.85" stroke-width="1"/>
+  <circle cx="93" cy="31" r="2.8" fill="#ffeec4"/>
+  <circle cx="35" cy="90" r="2.2" fill="#9fdcff"/>
+  <circle cx="90" cy="86" r="1.8" fill="#f7e2af"/>
+</svg>

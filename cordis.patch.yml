@@ -1,0 +1,4 @@
+# dsh-abyssal-whale-theme bundle patch
+- insert:
+    - id: ui-abyssal-whale-theme
+      name: 'dsh-abyssal-whale-theme'
