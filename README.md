@@ -2,7 +2,7 @@
   <img src="./assets/logo.svg" alt="dsh-abyssal-whale-theme" width="88" height="88" />
 </p>
 
-<h1 align="center">dsh-abyssal-whale-theme（深海鲸姬 · 星穹晶曜主题）</h1>
+<h1 align="center">大肥鱼 · 星穹晶曜主题（dsh-abyssal-whale-theme）</h1>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/dsh-abyssal-whale-theme"><img src="https://img.shields.io/npm/v/dsh-abyssal-whale-theme?color=3b82f6&label=npm" alt="npm" /></a>
@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/DSH-0.2.2--0.4.x-0ea5e9.svg" alt="DSH 0.2.2-0.4.x" />
 </p>
 
-仿照 [antigravity-hakimi-theme](https://github.com/hillarybeasley8876-dot/antigravity-hakimi-theme) Edition 2.0 视觉与交互架构打造的 **DeepSeek Harness (DSH)** UI 主题插件（无桌宠版），基于蓝鲸女仆角色三视图定制双套 16:9 宽屏插画与四套蓝宝石磨砂玻璃材质。
+仿照 [antigravity-hakimi-theme](https://github.com/hillarybeasley8876-dot/antigravity-hakimi-theme) Edition 2.0 视觉与交互架构打造的 **DeepSeek Harness (DSH)**「大肥鱼」UI 主题插件（无桌宠版），基于蓝鲸女仆角色三视图定制双套 16:9 宽屏插画与四套蓝宝石磨砂玻璃材质。
 
 ## 壁纸预览
 
@@ -25,7 +25,7 @@
 - **双套动态壁纸（内置 Veo 无缝循环 MP4 + WebGL2 实时 Live2D 风）+ 静态 / 本地视频切换**
   - 深色：**碎镜星海水晶殿**（内置 9.38s 无缝循环 **1280×720 · 24fps H.264 MP4** `assets/wallpaper-starlit-abyss.mp4` + 静态原图兜底，支持 `Range / 206` 流式循环）
   - 浅色：**晴海晨光晶廊**（默认 60fps WebGL2 Live2D 风实时动态：0.25s 零重影眨眼、长发飘动、鲸尾摆动、鲸鳍耳微颤、海面碎光、云鲸与虹彩气泡；后续生成浅色 MP4 也可直接内置替换）
-  - 在 **设置 → 鲸姬主题** 或 **快捷光环球弹窗** 中可随时一键切换「动态 Live / 静态原图」，亦支持导入本地 `PNG / WebP / JPG / MP4 / WebM`（最高 64 MiB，完整支持 HTTP `Range / 206` 分段流式播放）
+  - 在 **设置 → 大肥鱼主题** 或 **快捷光环球弹窗** 中可随时一键切换「动态 Live / 静态原图」，亦支持导入本地 `PNG / WebP / JPG / MP4 / WebM`（最高 64 MiB，完整支持 HTTP `Range / 206` 分段流式播放）
 - **四套蓝宝石磨砂玻璃材质**
   - **晶曜（Crystal）**：深海蓝宝石 · 碎镜清透高光
   - **丝绒（Velvet）**：午夜靛青 · 柔金暖雾厚磨砂
@@ -39,7 +39,7 @@
 - **云朵圆体（Codex 主题「晴空之室」同款字体）**
   - **云朵圆体 + 云伴补字包（Cloud Companion CN）** 一起提供，覆盖 GB 2312 全部 6763 个汉字；中英文、数字与标点统一为圆润字形
   - 作用于 DSH 界面、对话正文与设置面板；代码、终端、图标与拉丁品牌字保持各自原生字体
-  - 在 **设置 → 鲸姬主题 → 字体** 可随时关闭并恢复 DSH 原生字体，默认开启
+  - 在 **设置 → 大肥鱼主题 → 字体** 可随时关闭并恢复 DSH 原生字体，默认开启
 - **蓝宝石快捷光环球（无桌宠替代入口）**
   - 默认停靠在输入框右上角（可切换至窗口右下角）
   - **悬停/聚焦**弧形展开 4 枚卫星球：切换材质 / 切换模糊 / 切换亮度 / 预览开屏动画
@@ -57,6 +57,7 @@
 dsh-abyssal-whale-theme/
 ├── .gitignore
 ├── LICENSE
+├── screenshots.json
 ├── package.json
 ├── cordis.patch.yml
 ├── index.js                 # DSH host backend (static assets, Range 206 streaming, state/upload API)
@@ -68,6 +69,7 @@ dsh-abyssal-whale-theme/
 ├── locale/{zh,en}.json
 ├── assets/
 │   ├── logo.svg
+│   ├── icon.png
 │   ├── fonts/
 │   │   ├── sunroom-cloud-round.ttf       # Sunroom 云朵圆体（MIT）
 │   │   ├── sunroom-cloud-supplement.woff2 # Cloud Companion CN 云伴补字（OFL 1.1）

@@ -134,7 +134,7 @@ function createSplashController({ getCopy, onDisableAuto }) {
       return { ang, dist: 54 + Math.random() * 140, len: 10 + Math.random() * 24 };
     });
     const CIPHER = 'ABCDEF0123456789✦◇';
-    const titleText = 'ABYSSAL WHALE';
+    const titleText = 'BIG FAT FISH';
     const subText = 'STARLIGHT CRYSTAL · DEEPSEEK HARNESS';
     const startAt = performance.now();
 

@@ -6,8 +6,8 @@ window.__ModuleLoader__.load({
     // --- i18n.js ---
     const I18N_DICTS = {
       'zh-CN': {
-        nav: '鲸姬主题',
-        brandTitle: '深海鲸姬 · 星穹晶曜',
+        nav: '大肥鱼主题',
+        brandTitle: '大肥鱼 · 星穹晶曜',
         brandSub: '仿哈基米 2.0 架构定制的 DSH 磨砂玻璃 UI 主题（无桌宠版）',
         enabledLabel: '启用主题',
         enabledDesc: '关闭后立即恢复 DSH 原生外观，随时可重新开启。',
@@ -61,7 +61,7 @@ window.__ModuleLoader__.load({
         orbTipBlur: '切换模糊',
         orbTipDim: '切换亮度',
         orbTipSplash: '预览开屏动画',
-        orbTipMenu: '打开鲸姬主题快捷面板',
+        orbTipMenu: '打开大肥鱼主题快捷面板',
         splashTitle: '晶簇启动开屏动画',
         splashModes: { full: '完整 (4.4s)', fast: '极速 (2.3s)', off: '关闭' },
         splashPreview: '立即预览开屏',
@@ -81,8 +81,8 @@ window.__ModuleLoader__.load({
         wpActiveTag: '使用中',
       },
       'zh-TW': {
-        nav: '鯨姬主題',
-        brandTitle: '深海鯨姬 · 星穹晶曜',
+        nav: '大肥魚主題',
+        brandTitle: '大肥魚 · 星穹晶曜',
         brandSub: '仿哈基米 2.0 架構訂製的 DSH 磨砂玻璃 UI 主題（無桌寵版）',
         enabledLabel: '啟用主題',
         enabledDesc: '關閉後立即還原 DSH 原生外觀，隨時可重新開啟。',
@@ -136,7 +136,7 @@ window.__ModuleLoader__.load({
         orbTipBlur: '切換模糊',
         orbTipDim: '切換亮度',
         orbTipSplash: '預覽開屏動畫',
-        orbTipMenu: '開啟鯨姬主題快捷面板',
+        orbTipMenu: '開啟大肥魚主題快捷面板',
         splashTitle: '晶簇啟動開屏動畫',
         splashModes: { full: '完整 (4.4s)', fast: '極速 (2.3s)', off: '關閉' },
         splashPreview: '立即預覽開屏',
@@ -156,8 +156,8 @@ window.__ModuleLoader__.load({
         wpActiveTag: '使用中',
       },
       en: {
-        nav: 'Whale Theme',
-        brandTitle: 'Abyssal Whale · Starlight Crystal',
+        nav: 'Big Fat Fish',
+        brandTitle: 'Big Fat Fish · Starlight Crystal',
         brandSub: 'Hakimi 2.0-inspired glassmorphic UI theme for DSH (no desktop pet)',
         enabledLabel: 'Enable Theme',
         enabledDesc: 'Turn off anytime to instantly restore native DSH appearance.',
@@ -211,7 +211,7 @@ window.__ModuleLoader__.load({
         orbTipBlur: 'Cycle Blur',
         orbTipDim: 'Cycle Brightness',
         orbTipSplash: 'Preview Splash',
-        orbTipMenu: 'Open Theme Quick Panel',
+        orbTipMenu: 'Open Big Fat Fish Quick Panel',
         splashTitle: 'Crystal Boot Splash',
         splashModes: { full: 'Full (4.4s)', fast: 'Fast (2.3s)', off: 'Off' },
         splashPreview: 'Preview Splash',
@@ -231,8 +231,8 @@ window.__ModuleLoader__.load({
         wpActiveTag: 'Active',
       },
       ja: {
-        nav: '鯨姫テーマ',
-        brandTitle: '深海鯨姫 · 星穹晶曜',
+        nav: '大肥魚テーマ',
+        brandTitle: '大肥魚 · 星穹晶曜',
         brandSub: 'Hakimi 2.0 風 DSH 磨りガラス UI テーマ（ペットなし）',
         enabledLabel: 'テーマを有効化',
         enabledDesc: 'オフにすると即座に DSH 標準外観へ戻ります。',
@@ -306,8 +306,8 @@ window.__ModuleLoader__.load({
         wpActiveTag: '使用中',
       },
       ko: {
-        nav: '고래 테마',
-        brandTitle: '심해 고래 메이드 · 성궁 정요',
+        nav: '다페이위 테마',
+        brandTitle: '다페이위 · 성궁 정요',
         brandSub: 'Hakimi 2.0 스타일 DSH 프로스트 글래스 UI 테마 (펫 제외)',
         enabledLabel: '테마 활성화',
         enabledDesc: '끄면 즉시 DSH 기본 화면으로 복원됩니다.',
@@ -2690,7 +2690,7 @@ window.__ModuleLoader__.load({
           return { ang, dist: 54 + Math.random() * 140, len: 10 + Math.random() * 24 };
         });
         const CIPHER = 'ABCDEF0123456789✦◇';
-        const titleText = 'ABYSSAL WHALE';
+        const titleText = 'BIG FAT FISH';
         const subText = 'STARLIGHT CRYSTAL · DEEPSEEK HARNESS';
         const startAt = performance.now();
 

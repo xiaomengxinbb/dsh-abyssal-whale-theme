@@ -1,10 +1,10 @@
 {
   "name": "dsh-abyssal-whale-theme",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "license": "MIT",
   "author": "xiaomengxinbb",
-  "description": "Starlit Abyssal Whale-Maid crystal glassmorphic UI theme plugin for DeepSeek Harness (4 material presets, dual custom wallpapers, local MP4/WebM support, sidebar crystal art, quick orb, and boot splash).",
+  "description": "Big Fat Fish · Starlight Crystal glassmorphic UI theme plugin for DeepSeek Harness (4 material presets, dual custom wallpapers, local MP4/WebM support, Cloud Round font, sidebar crystal art, quick orb, and boot splash).",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/xiaomengxinbb/dsh-abyssal-whale-theme.git"
