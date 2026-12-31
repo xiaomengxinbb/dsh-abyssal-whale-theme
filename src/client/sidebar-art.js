@@ -210,7 +210,10 @@ function createSidebarArtController() {
       return;
     }
 
-    const host = document.querySelector(':is([data-pane="sidebar"], [class*="sidebarCol"]) > div');
+    const sidebarEl = document.querySelector(':is([data-pane="sidebar"], [class*="sidebarCol"])') || document.querySelector('[data-awt-sidebar]');
+    if (sidebarEl) sidebarEl.setAttribute('data-awt-sidebar', '1');
+    const childNodes = sidebarEl && Array.isArray(sidebarEl.children) ? sidebarEl.children : [];
+    const host = sidebarEl ? (typeof sidebarEl.querySelector === 'function' ? (sidebarEl.querySelector(':scope > div') || childNodes.find((el) => el.tagName === 'DIV')) : childNodes.find((el) => el.tagName === 'DIV')) : null;
     if (!host) return;
     if (hostEl !== host || !canvas || !canvas.isConnected) {
       detachHostListeners();

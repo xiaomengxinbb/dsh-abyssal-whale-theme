@@ -77,6 +77,9 @@ window.__ModuleLoader__.load({
         toastBlur: '背景模糊：{val}',
         toastDim: '背景亮度：{val}',
         toastSplashOff: '已关闭自动开屏动画',
+        restoreOriginal: '恢复原版界面',
+        restoreOriginalHint: '立即关闭主题效果并恢复原生界面，随时可重新开启',
+        toastRestoreOriginal: '已恢复原版界面，点击左下角主题按钮可重新启用',
         summaryOff: '已关闭',
         wpActiveTag: '使用中',
       },
@@ -152,6 +155,9 @@ window.__ModuleLoader__.load({
         toastBlur: '背景模糊：{val}',
         toastDim: '背景亮度：{val}',
         toastSplashOff: '已關閉自動開屏動畫',
+        restoreOriginal: '恢復原版介面',
+        restoreOriginalHint: '立即關閉主題效果並恢復原生介面，隨時可重新開啟',
+        toastRestoreOriginal: '已恢復原版介面，點擊左下角主題按鈕可重新啟用',
         summaryOff: '已關閉',
         wpActiveTag: '使用中',
       },
@@ -227,6 +233,9 @@ window.__ModuleLoader__.load({
         toastBlur: 'Blur: {val}',
         toastDim: 'Brightness: {val}',
         toastSplashOff: 'Auto splash disabled',
+        restoreOriginal: 'Restore Original UI',
+        restoreOriginalHint: 'Turn off theme effects and return to the native interface. You can re-enable it anytime.',
+        toastRestoreOriginal: 'Original UI restored. Click the theme button at the bottom-left to re-enable.',
         summaryOff: 'Off',
         wpActiveTag: 'Active',
       },
@@ -302,6 +311,9 @@ window.__ModuleLoader__.load({
         toastBlur: 'ぼかし：{val}',
         toastDim: '明るさ：{val}',
         toastSplashOff: '自動スプラッシュをオフにしました',
+        restoreOriginal: '元のUIに戻す',
+        restoreOriginalHint: 'テーマ効果をオフにして標準UIへ戻します。いつでも再度有効にできます。',
+        toastRestoreOriginal: '元のUIに戻しました。左下のテーマボタンから再度有効にできます。',
         summaryOff: 'オフ',
         wpActiveTag: '使用中',
       },
@@ -377,6 +389,9 @@ window.__ModuleLoader__.load({
         toastBlur: '흐림: {val}',
         toastDim: '밝기: {val}',
         toastSplashOff: '자동 스플래시가 꺼졌습니다',
+        restoreOriginal: '원래 UI로 복원',
+        restoreOriginalHint: '테마 효과를 끄고 기본 UI로 되돌립니다. 언제든 다시 켤 수 있습니다.',
+        toastRestoreOriginal: '원래 UI로 복원했습니다. 왼쪽 아래의 테마 버튼을 눌러 다시 켤 수 있습니다.',
         summaryOff: '꺼짐',
         wpActiveTag: '사용 중',
       },
@@ -1061,6 +1076,27 @@ window.__ModuleLoader__.load({
     .awt-orb-sat:hover {
       border-color: var(--awt-rim-cool, #7ec8ff);
       transform: translate(var(--sx, 0px), var(--sy, 0px)) scale(1.14) !important;
+    }
+    #dsh-awt-orb-root[hidden] + .awt-orb-popover { display: none !important; }
+    .awt-orb-popover .awt-qp-actions {
+      flex-wrap: wrap;
+    }
+    .awt-orb-popover .awt-qp-actions .awt-qp-btn {
+      min-width: 76px;
+    }
+    .awt-qp-btn.is-original {
+      border-color: var(--awt-rim-cool, rgba(132, 206, 255, 0.65));
+    }
+    .awt-qp-btn.is-original { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .awt-sidebar-restore[hidden] { display: none !important; }
+    .awt-sidebar-restore:hover {
+      background: var(--awt-accent-soft, rgba(126, 200, 255, 0.14)) !important;
+      color: var(--awt-accent, #7ec8ff) !important;
+      opacity: 1 !important;
+    }
+    .awt-sidebar-restore:focus-visible {
+      outline: 2px solid var(--awt-accent, #7ec8ff);
+      outline-offset: 1px;
     }
     .awt-orb-popover {
       position: fixed;
@@ -2492,7 +2528,10 @@ window.__ModuleLoader__.load({
           return;
         }
 
-        const host = document.querySelector(':is([data-pane="sidebar"], [class*="sidebarCol"]) > div');
+        const sidebarEl = document.querySelector(':is([data-pane="sidebar"], [class*="sidebarCol"])') || document.querySelector('[data-awt-sidebar]');
+        if (sidebarEl) sidebarEl.setAttribute('data-awt-sidebar', '1');
+        const childNodes = sidebarEl && Array.isArray(sidebarEl.children) ? sidebarEl.children : [];
+        const host = sidebarEl ? (typeof sidebarEl.querySelector === 'function' ? (sidebarEl.querySelector(':scope > div') || childNodes.find((el) => el.tagName === 'DIV')) : childNodes.find((el) => el.tagName === 'DIV')) : null;
         if (!host) return;
         if (hostEl !== host || !canvas || !canvas.isConnected) {
           detachHostListeners();
@@ -3227,7 +3266,7 @@ window.__ModuleLoader__.load({
     }
 
     // --- quick-orb.js ---
-    function createQuickOrbController({ getCopy, onPatch, onPreviewSplash }) {
+    function createQuickOrbController({ getCopy, onPatch, onPreviewSplash, onRestoreOriginal, onToggleTheme }) {
       const PRESETS = ['crystal', 'velvet', 'aurora', 'daylight'];
       const BLURS = [0, 6, 14, 24];
       const DIMS = [0.38, 0.55, 0.72, 0.88];
@@ -3244,12 +3283,122 @@ window.__ModuleLoader__.load({
       let outsideHandler = null;
       let escHandler = null;
       let resizeHandler = null;
+      let sidebarHost = null;
+      let sidebarButton = null;
+      let sidebarRow = null;
+      let sidebarRowObserver = null;
+      let observedSidebarRow = null;
 
       const ORB_ICON_SVG =
         '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
         '<path d="M12 2.5L19 9.5L12 21.5L5 9.5L12 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="currentColor" fill-opacity="0.16"/>' +
         '<path d="M12 19C11.2 15.8 10.6 13.8 10.8 12.6C9.2 11.4 7.3 11.3 6.2 12.2C7.4 9.7 10.1 9.6 12 11.2C13.9 9.6 16.6 9.7 17.8 12.2C16.7 11.3 14.8 11.4 13.2 12.6C13.4 13.8 12.8 15.8 12 19Z" fill="currentColor"/>' +
         '<circle cx="12" cy="6.6" r="1.4" fill="#f3d89c"/></svg>';
+
+      const RESTORE_ORIGINAL_ICON =
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M9 4h9.5A2.5 2.5 0 0 1 21 6.5V16"/><path d="M21 20H5.5A2.5 2.5 0 0 1 3 17.5v-11c0-.6.2-1.1.6-1.5"/><path d="M16.5 16.5L13.5 13.5 6 20"/><line x1="3" y1="3" x2="21" y2="21"/></svg>';
+
+      const RESTORE_ORIGINAL_ACTIVE_ICON =
+        '<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" stroke="none"/><path d="M21 16l-5.2-5.2L6 20"/></svg>';
+
+      // The theme shortcut lives in the stable settings footer row (between the
+      // account launcher and the settings gear). The old implementation looked
+      // for an "Abyssal Whale" title in the sidebar, which DSH does not render.
+      function findSidebarActionRow() {
+        const sidebars = document.querySelectorAll('[data-awt-sidebar]');
+        const sidebar = sidebars && sidebars.length ? sidebars[0] : document.querySelector(':is([data-pane="sidebar"], [class*="sidebarCol"])');
+        if (!sidebar) return null;
+        const launcher = sidebar.querySelector('[data-slot="settings.launcher"]');
+        let row = launcher && launcher.parentElement;
+        if (!row) row = sidebar.querySelector('[class*="triggerRow"]');
+        if (!row || row === sidebar) return null;
+        return { sidebar, row };
+      }
+
+      function syncSidebarVisibility() {
+        if (!sidebarButton || !sidebarRow || !sidebarRow.isConnected) return;
+        const width = sidebarRow.getBoundingClientRect ? sidebarRow.getBoundingClientRect().width : 0;
+        const hidden = width < 80; // The collapsed rail is 36px wide; the wide footer is ~200px+.
+        if (sidebarButton.hidden !== hidden) sidebarButton.hidden = hidden;
+      }
+
+      function observeSidebarRow(row) {
+        if (observedSidebarRow === row || typeof ResizeObserver !== 'function') return;
+        if (!sidebarRowObserver) sidebarRowObserver = new ResizeObserver(syncSidebarVisibility);
+        if (observedSidebarRow) sidebarRowObserver.unobserve(observedSidebarRow);
+        observedSidebarRow = row;
+        sidebarRowObserver.observe(row);
+      }
+
+      function ensureSidebarButton() {
+        const actionRow = findSidebarActionRow();
+        if (!actionRow) {
+          if (sidebarButton) sidebarButton.hidden = true;
+          sidebarHost = null;
+          sidebarRow = null;
+          return;
+        }
+        sidebarHost = actionRow.sidebar;
+        sidebarRow = actionRow.row;
+        observeSidebarRow(sidebarRow);
+        if (!sidebarButton) {
+          sidebarButton = document.createElement('button');
+          sidebarButton.type = 'button';
+          sidebarButton.className = 'awt-sidebar-restore awt-sidebar-theme-toggle';
+          sidebarButton.dataset.awtAction = 'sidebar-toggle-theme';
+          sidebarButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleTheme();
+          });
+        }
+        if (sidebarButton.parentElement !== sidebarRow) {
+          // Insert immediately before the native settings gear, after the account
+          // launcher. Both are direct flex children of the footer row.
+          const directButtons = Array.from(sidebarRow.children).filter((el) => el !== sidebarButton && el.tagName === 'BUTTON');
+          const before = directButtons.length ? directButtons[directButtons.length - 1] : null;
+          sidebarRow.insertBefore(sidebarButton, before);
+        }
+        sidebarButton.style.display = 'inline-flex';
+        sidebarButton.style.margin = '0';
+        sidebarButton.style.width = '28px';
+        sidebarButton.style.height = '28px';
+        sidebarButton.style.flex = 'none';
+        sidebarButton.style.alignItems = 'center';
+        sidebarButton.style.justifyContent = 'center';
+        sidebarButton.style.borderRadius = '8px';
+        sidebarButton.style.border = 'none';
+        sidebarButton.style.background = 'transparent';
+        sidebarButton.style.color = 'inherit';
+        sidebarButton.style.cursor = 'pointer';
+        sidebarButton.style.padding = '0';
+        sidebarButton.style.opacity = '0.74';
+        sidebarButton.style.transition = 'background-color 160ms ease, color 160ms ease, opacity 160ms ease';
+        syncSidebarVisibility();
+        const st = currentSnapshot?.state;
+        const copy = getCopy(st?.lang || 'auto');
+        const enabled = Boolean(st?.enabled);
+        const stateKey = enabled ? 'enabled' : 'disabled';
+        if (sidebarButton.dataset.awtState !== stateKey) {
+          sidebarButton.dataset.awtState = stateKey;
+          sidebarButton.innerHTML = enabled ? RESTORE_ORIGINAL_ACTIVE_ICON : ORB_ICON_SVG;
+        }
+        const label = enabled ? copy.restoreOriginal : copy.enabledLabel;
+        sidebarButton.title = label;
+        sidebarButton.setAttribute('aria-label', label);
+        sidebarButton.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+      }
+
+      function restoreOriginal() {
+        if (onRestoreOriginal) onRestoreOriginal();
+        else onPatch({ enabled: false });
+      }
+
+      function toggleTheme() {
+        if (onToggleTheme) onToggleTheme();
+        else onPatch({ enabled: !currentSnapshot?.state?.enabled });
+      }
 
       const SAT_DEFS = [
         {
@@ -3447,9 +3596,24 @@ window.__ModuleLoader__.load({
           e.stopPropagation();
           popoverOpen = false;
           renderPopover();
-          onPatch({ enabled: !st.enabled });
+          if (onToggleTheme) onToggleTheme();
+          else onPatch({ enabled: !st.enabled });
         });
-        actions.append(renderToggleBtn, previewBtn, toggleBtn);
+        const restoreBtn = document.createElement('button');
+        restoreBtn.type = 'button';
+        restoreBtn.className = 'awt-qp-btn is-original';
+        restoreBtn.dataset.awtAction = 'restore-original';
+        restoreBtn.title = copy.restoreOriginalHint;
+        restoreBtn.setAttribute('aria-label', copy.restoreOriginalHint);
+        restoreBtn.innerHTML = `${RESTORE_ORIGINAL_ICON}<span>${copy.restoreOriginal}</span>`;
+        restoreBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          popoverOpen = false;
+          renderPopover();
+          if (onRestoreOriginal) onRestoreOriginal();
+          else onPatch({ enabled: false });
+        });
+        actions.append(renderToggleBtn, previewBtn, toggleBtn, restoreBtn);
         popover.appendChild(actions);
 
         positionOrb();
@@ -3532,7 +3696,10 @@ window.__ModuleLoader__.load({
             renderPopover();
           }
         };
-        resizeHandler = () => positionOrb();
+        resizeHandler = () => {
+          positionOrb();
+          ensureSidebarButton();
+        };
         document.addEventListener('click', outsideHandler);
         window.addEventListener('keydown', escHandler);
         window.addEventListener('resize', resizeHandler);
@@ -3542,6 +3709,7 @@ window.__ModuleLoader__.load({
         currentSnapshot = snapshot;
         const st = snapshot.state;
         ensureMounted();
+        ensureSidebarButton();
         root.hidden = !st.enabled || !st.quickOrb;
         if (root.hidden) {
           popoverOpen = false;
@@ -3570,6 +3738,13 @@ window.__ModuleLoader__.load({
         if (popoverOpen) renderPopover();
       }
 
+      function syncDom() {
+        if (!currentSnapshot) return;
+        ensureMounted();
+        ensureSidebarButton();
+        positionOrb();
+      }
+
       function dispose() {
         if (toastTimer) { clearTimeout(toastTimer); toastTimer = 0; }
         if (cardObs) { cardObs.disconnect(); cardObs = null; }
@@ -3580,11 +3755,14 @@ window.__ModuleLoader__.load({
         if (popover) { popover.remove(); popover = null; }
         if (root) { root.remove(); root = null; }
         if (toastEl) { toastEl.remove(); toastEl = null; }
+        if (sidebarButton) { sidebarButton.remove(); sidebarButton = null; }
+        if (sidebarRowObserver) { sidebarRowObserver.disconnect(); sidebarRowObserver = null; }
+        sidebarHost = null; sidebarRow = null; observedSidebarRow = null;
         cluster = null;
         popoverOpen = false;
       }
 
-      return { update, reposition: positionOrb, showToast, dispose };
+      return { update, syncDom, reposition: positionOrb, showToast, dispose };
     }
 
     // --- settings.js ---
@@ -4381,10 +4559,36 @@ window.__ModuleLoader__.load({
           },
         });
 
+        const restoreOriginalUi = () => {
+          const prev = currentSnapshot;
+          const copy = getCopy(currentSnapshot.state.lang);
+          applySnapshot({ ...currentSnapshot, state: { ...currentSnapshot.state, enabled: false } }, false);
+          quickOrb?.showToast(copy.toastRestoreOriginal);
+          apiPatch({ enabled: false }).catch(() => {
+            applySnapshot(prev, false);
+            quickOrb?.showToast(getCopy(currentSnapshot.state.lang).restoreFailed || 'Unable to restore original UI');
+          });
+        };
+        const toggleThemeUi = () => {
+          if (currentSnapshot.state.enabled) {
+            restoreOriginalUi();
+            return;
+          }
+          const prev = currentSnapshot;
+          const copy = getCopy(currentSnapshot.state.lang);
+          applySnapshot({ ...currentSnapshot, state: { ...currentSnapshot.state, enabled: true } }, false);
+          apiPatch({ enabled: true }).catch(() => {
+            applySnapshot(prev, false);
+            quickOrb?.showToast(copy.restoreFailed || 'Unable to update theme');
+          });
+        };
+
         quickOrb = createQuickOrbController({
           getCopy,
           onPatch: (patch) => { apiPatch(patch).catch(() => {}); },
           onPreviewSplash: () => splash.play(currentSnapshot.state, { manual: true, mode: currentSnapshot.state.splashMode === 'off' ? 'fast' : currentSnapshot.state.splashMode }),
+          onRestoreOriginal: restoreOriginalUi,
+          onToggleTheme: toggleThemeUi,
         });
 
         const syncFromHost = async () => {
@@ -4440,7 +4644,10 @@ window.__ModuleLoader__.load({
         const onDomChange = () => {
           wallpaper.syncSidebarWidth();
           sidebarArt.ensureMounted();
-          if (quickOrb) quickOrb.reposition();
+          // Only reattach/reposition the UI. Do not call quickOrb.update() here:
+          // an open popover is rebuilt on every update, and rebuilding it mutates
+          // the DOM observed by this MutationObserver (an infinite feedback loop).
+          if (quickOrb) quickOrb.syncDom();
         };
         const mo = new MutationObserver(onDomChange);
         mo.observe(document.body, { childList: true, subtree: true });

@@ -303,10 +303,36 @@ return {
       },
     });
 
+    const restoreOriginalUi = () => {
+      const prev = currentSnapshot;
+      const copy = getCopy(currentSnapshot.state.lang);
+      applySnapshot({ ...currentSnapshot, state: { ...currentSnapshot.state, enabled: false } }, false);
+      quickOrb?.showToast(copy.toastRestoreOriginal);
+      apiPatch({ enabled: false }).catch(() => {
+        applySnapshot(prev, false);
+        quickOrb?.showToast(getCopy(currentSnapshot.state.lang).restoreFailed || 'Unable to restore original UI');
+      });
+    };
+    const toggleThemeUi = () => {
+      if (currentSnapshot.state.enabled) {
+        restoreOriginalUi();
+        return;
+      }
+      const prev = currentSnapshot;
+      const copy = getCopy(currentSnapshot.state.lang);
+      applySnapshot({ ...currentSnapshot, state: { ...currentSnapshot.state, enabled: true } }, false);
+      apiPatch({ enabled: true }).catch(() => {
+        applySnapshot(prev, false);
+        quickOrb?.showToast(copy.restoreFailed || 'Unable to update theme');
+      });
+    };
+
     quickOrb = createQuickOrbController({
       getCopy,
       onPatch: (patch) => { apiPatch(patch).catch(() => {}); },
       onPreviewSplash: () => splash.play(currentSnapshot.state, { manual: true, mode: currentSnapshot.state.splashMode === 'off' ? 'fast' : currentSnapshot.state.splashMode }),
+      onRestoreOriginal: restoreOriginalUi,
+      onToggleTheme: toggleThemeUi,
     });
 
     const syncFromHost = async () => {
@@ -362,7 +388,10 @@ return {
     const onDomChange = () => {
       wallpaper.syncSidebarWidth();
       sidebarArt.ensureMounted();
-      if (quickOrb) quickOrb.reposition();
+      // Only reattach/reposition the UI. Do not call quickOrb.update() here:
+      // an open popover is rebuilt on every update, and rebuilding it mutates
+      // the DOM observed by this MutationObserver (an infinite feedback loop).
+      if (quickOrb) quickOrb.syncDom();
     };
     const mo = new MutationObserver(onDomChange);
     mo.observe(document.body, { childList: true, subtree: true });
